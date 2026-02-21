@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <div class="card shadow mt-5">
+            <div class="card-body text-center">
+                <h4>Verify Identity</h4>
+                <p class="text-muted">Enter the OTP sent to your email.</p>
+                <form method="POST" action="/verify_otp">
+                    <input type="text" name="otp" class="form-control text-center fs-3 mb-3" placeholder="XXXX" maxlength="4" required>
+                    <button type="submit" class="btn btn-primary w-100">Verify OTP</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

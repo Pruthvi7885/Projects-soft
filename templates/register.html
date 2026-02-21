@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-white text-center"><h4>Create Profile</h4></div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3"><label>Username</label><input type="text" name="username" class="form-control" required></div>
+                        <div class="col-md-6 mb-3"><label>Full Name</label><input type="text" name="full_name" class="form-control" required></div>
+                    </div>
+                    <div class="mb-3"><label>Email</label><input type="email" name="email" class="form-control" required></div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3"><label>Job Title</label><input type="text" name="job_title" class="form-control" placeholder="e.g. Engineer" required></div>
+                        <div class="col-md-6 mb-3"><label>Monthly Income (₹)</label><input type="number" name="income" class="form-control" required></div>
+                    </div>
+                    <div class="mb-3"><label>Password</label><input type="password" name="password" class="form-control" required></div>
+                    <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

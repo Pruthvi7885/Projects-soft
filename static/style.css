@@ -1,0 +1,52 @@
+:root {
+    --primary: #0f2027; /* Navy */
+    --secondary: #203a43; /* Teal */
+    --accent: #d4af37; /* Gold */
+    --light: #f4f6f8;
+    --text: #333;
+}
+body {
+    background-color: var(--light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text);
+}
+.navbar {
+    background: linear-gradient(to right, var(--primary), var(--secondary)) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.navbar-brand {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    color: var(--accent) !important;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+.card {
+    border: none;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: slideUp 0.8s ease-out;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+.btn-primary {
+    background: var(--secondary);
+    border: 2px solid var(--secondary);
+    border-radius: 50px;
+    padding: 10px 30px;
+    font-weight: 600;
+}
+.btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+}
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.text-gold { color: var(--accent); }

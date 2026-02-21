@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row align-items-center py-5" style="min-height: 80vh;">
+    <div class="col-md-6 animate-left">
+        <span class="text-gold fw-bold text-uppercase">Premium Banking</span>
+        <h1 class="display-3 fw-bold mt-2 mb-4">Empowering Your <br>Financial Future.</h1>
+        <p class="lead text-muted mb-5">
+            Experience AI-driven credit analysis and instant liquidity. 
+            We analyze your real portfolio to grant loans based on financial health, not just a score.
+        </p>
+        <div class="d-flex gap-3">
+            <a href="/register" class="btn btn-primary btn-lg shadow">Get Started</a>
+            <a href="/login" class="btn btn-outline-primary btn-lg">Login</a>
+        </div>
+    </div>
+    <div class="col-md-6 mt-5 mt-md-0">
+        <div class="card p-4 shadow-lg mb-4 ms-auto border-start border-5 border-warning" style="max-width: 400px;">
+            <div class="d-flex align-items-center">
+                <div class="bg-light rounded-circle p-3 me-3 fs-4">⚡</div>
+                <div><h5 class="mb-1 fw-bold">Instant Disbursal</h5><p class="mb-0 small text-muted">Funds credited in < 30 seconds.</p></div>
+            </div>
+        </div>
+        <div class="card p-4 shadow-lg ms-auto border-start border-5 border-primary" style="max-width: 400px;">
+            <div class="d-flex align-items-center">
+                <div class="bg-light rounded-circle p-3 me-3 fs-4">📈</div>
+                <div><h5 class="mb-1 fw-bold">Dynamic Scoring</h5><p class="mb-0 small text-muted">Score improves with repayment.</p></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

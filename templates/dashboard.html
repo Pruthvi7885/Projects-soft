@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="card text-white shadow-lg" style="background: linear-gradient(135deg, #0f2027, #203a43);">
+            <div class="card-body p-5">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <small class="text-gold text-uppercase fw-bold">Client Portfolio</small>
+                        <h1 class="display-5 fw-bold mt-2">{{ user.full_name }}</h1>
+                        <p class="opacity-75 fs-5 mb-0">{{ user.job_title }} | Income: ₹ {{ user.income }}/mo</p>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <span class="badge {{ 'bg-success' if account else 'bg-warning text-dark' }} px-4 py-2 rounded-pill fs-6">
+                            {{ '✓ Status: Verified' if account else '⚠ Action Required' }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if not account %}
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="card p-5 border-0 shadow-lg">
+                <h2 class="fw-bold text-dark">Link Banking Partner</h2>
+                <p class="text-muted mb-4">Connect your bank to unlock credit lines.</p>
+                <a href="/add_bank" class="btn btn-primary btn-lg px-5">Connect Account</a>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 p-4 text-center border-0 shadow-sm">
+                <h5 class="text-muted fw-bold small">CREDIT SCORE</h5>
+                <div class="my-4">
+                    <div style="width:140px; height:140px; margin:0 auto; border-radius:50%; border:8px solid {{ '#d4af37' if credit_score > 700 else '#dc3545' }}; display:flex; align-items:center; justify-content:center;">
+                        <h1 class="display-4 fw-bold mb-0 text-dark">{{ credit_score }}</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card bg-white p-4 mb-4 border-0 shadow-sm border-start border-5 border-secondary">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted text-uppercase fw-bold">Balance</small>
+                        <h1 class="display-4 fw-bold text-dark">₹ {{ "%.2f"|format(account.balance) }}</h1>
+                        <small class="text-muted">Acct: {{ account.account_number }}</small>
+                    </div>
+                    <a href="/apply_loan" class="btn btn-primary btn-lg shadow">Request Loan</a>
+                </div>
+            </div>
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3"><h6 class="mb-0 fw-bold">Portfolio History</h6></div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0 table-hover">
+                        <thead class="table-light"><tr><th>Date</th><th>Type</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody>
+                            {% for loan in loans %}
+                            <tr>
+                                <td>{{ loan.date.strftime('%d %b') }}</td>
+                                <td>{{ loan.type }}</td>
+                                <td class="fw-bold">₹ {{ loan.amount }}</td>
+                                <td><span class="badge {{ 'bg-success' if loan.status == 'Approved' else 'bg-secondary' if loan.status == 'Repaid' else 'bg-danger' }}">{{ loan.status }}</span></td>
+                                <td>{% if loan.status == 'Approved' %}<a href="/repay/{{ loan.id }}" class="btn btn-sm btn-outline-success">Repay</a>{% endif %}</td>
+                            </tr>
+                            {% else %}<tr><td colspan="5" class="text-center py-4 text-muted">No active records.</td></tr>{% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

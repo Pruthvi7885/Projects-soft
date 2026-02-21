@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white"><h4>Link Bank Account</h4></div>
+            <div class="card-body">
+                <p class="text-muted small">Link account to verify creditworthiness.</p>
+                <form method="POST">
+                    <div class="mb-3"><label>Account Number</label><input type="text" name="account_number" class="form-control" required></div>
+                    <div class="mb-3"><label>IFSC Code</label><input type="text" name="ifsc" class="form-control" required></div>
+                    <button type="submit" class="btn btn-primary w-100">Link Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
